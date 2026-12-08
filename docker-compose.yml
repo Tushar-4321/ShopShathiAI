@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: shopsaathi-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: shopsaathi_local_password
+      MYSQL_DATABASE: shopsaathi
+      MYSQL_USER: shopsaathi
+      MYSQL_PASSWORD: shopsaathi_local_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+  server:
+    build: ./server
+    environment:
+      PORT: 8080
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: shopsaathi
+      DB_PASSWORD: shopsaathi_local_password
+      DB_NAME: shopsaathi
+      CLIENT_URL: http://localhost:5173
+      DEMO_MODE: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+volumes:
+  mysql_data:
